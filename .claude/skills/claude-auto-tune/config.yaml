@@ -1,0 +1,128 @@
+# Claude Auto-Tune Configuration
+
+# === Basic Settings ===
+version: "1.1"
+
+# === Data Storage Settings ===
+
+# Project-specific data (default: inside project)
+# - proposals.jsonl, state.json, suppressions.jsonl, repo-context.json
+# - Keep as-is if sharing with team via version control
+# - Add to .gitignore if you don't want it tracked
+project_data_dir: ".claude/data/claude-auto-tune"
+
+# User-level data (default: user home)
+# - search-cache.jsonl
+# - Shares search cache across multiple projects
+# - Set to null to fall back to project_data_dir
+user_data_dir: "~/.claude/data/claude-auto-tune"
+
+# === Localization Settings ===
+localization:
+  # Timezone (for date calculation and display)
+  timezone: "UTC"
+
+  # Output language (en, ja)
+  language: "en"
+
+# === Path Settings ===
+paths:
+  # Meta records directory (repository-specific)
+  # Set to null to disable meta record analysis
+  meta_dir: null
+
+# === Schedule Settings ===
+schedule:
+  # Execution interval (days)
+  interval_days: 7
+
+# === Suppression Settings ===
+suppression:
+  # Period to suppress rejected proposals from being re-proposed (days)
+  duration_days: 90
+
+  # Keyword similarity threshold (0.0-1.0)
+  similarity_threshold: 0.7
+
+# === Research Settings ===
+research:
+  # Use subagent for research (context isolation / cost reduction)
+  # true: uses .claude/agents/claude-auto-tune-researcher.md
+  # false: runs directly in main agent (default)
+  use_subagent: false
+
+  # Base search query list
+  base_queries:
+    - "Claude Code features"
+    - "Claude Code hooks"
+    - "Claude Code MCP"
+    - "Claude Code skills context fork"
+    - "Claude Code agents teams"
+    - "anthropic claude code changelog"
+    - "Claude Code best practices"
+
+  # Additional search queries (user-defined)
+  custom_queries: []
+
+  # Maximum number of searches
+  max_searches: 10
+
+# === Analysis Settings ===
+analysis:
+  # Meta record lookback period (days)
+  meta_lookback_days: 30
+
+# === Proposal Settings ===
+proposals:
+  # Maximum proposals per run
+  max_per_run: 5
+
+  # Auto-accept threshold (confidence) - 0 to disable
+  # Note: auto-accept is NOT recommended
+  auto_accept_threshold: 0.0
+
+  # Minimum repository-specific proposals (must be <= max_per_run)
+  # Example: max_per_run=5, repo_specific_min=2 -> at least 2 of 5 are repo-specific
+  repo_specific_min: 2
+
+  # Repository-specific proposal priority boost (0.0-1.0)
+  # Added to priority score
+  repo_specific_priority_boost: 0.1
+
+# === Cache Settings ===
+cache:
+  # Repository context TTL (days)
+  repo_context_ttl_days: 30
+
+  # Web search result TTL (hours)
+  search_cache_ttl_hours: 24
+
+  # Changelog search TTL (hours) - shorter due to frequent changes
+  search_cache_changelog_ttl_hours: 6
+
+# === Safety Settings ===
+safety:
+  # Syntax check for hook proposals (bash -n)
+  hooks_syntax_check: true
+
+  # Staged rollout for high-risk hooks (create file -> test -> register)
+  hooks_staged_rollout: true
+
+  # Risk warning threshold (warn at this level and above): low, medium, high, critical
+  risk_warning_threshold: "high"
+
+# === Git Settings ===
+git:
+  # Pre-pull (default: false)
+  auto_pull: false
+
+  # Post-commit+push (default: false)
+  auto_push: false
+
+# === Checkpoint Settings ===
+checkpoint:
+  # Create git tag before each run
+  enabled: true
+
+  # Tag name prefix
+  prefix: "claude-auto-tune-checkpoint"
