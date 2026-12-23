@@ -1,0 +1,62 @@
+# Claude Auto-Tune - English Messages
+
+messages:
+  # Checkpoint
+  checkpoint_created: "Checkpoint created: {tag}"
+  checkpoint_rollback: "Rollback command: git checkout {tag}"
+
+  # Proposals
+  proposal_accepted: "Proposal #{id} accepted"
+  proposal_rejected: "Proposal #{id} rejected"
+  proposal_skipped: "Proposal #{id} skipped"
+  proposal_applied: "Applied changes"
+
+  # Status
+  status_header: "Claude Auto-Tune Status"
+  status_last_run: "Last run: {date}"
+  status_statistics: "Statistics"
+  status_total_runs: "Total runs: {count}"
+  status_total_proposals: "Total proposals: {count}"
+  status_accepted: "Accepted: {count}"
+  status_rejected: "Rejected: {count}"
+  status_pending: "Pending: {count}"
+
+  # Risk warnings
+  risk_warning_header: "High-risk hook warning"
+  risk_warning_body: |
+    This proposal is a {risk_level} risk hook.
+
+    Impact:
+    - Hook type: {hook_event}
+    - Execution timing: {description}
+
+    Validation:
+    - Syntax check: {syntax_check}
+
+  # Errors
+  error_file_not_found: "File not found: {path}"
+  error_network: "Network error: {url}"
+  error_syntax_check_failed: "Syntax check failed"
+  error_proposal_not_found: "Proposal #{id} not found"
+
+  # Actions
+  action_run: "Run `/claude-auto-tune` for new research"
+  action_view_list: "View `/claude-auto-tune list` for full history"
+  action_accept: "Accept with `/claude-auto-tune accept {id}`"
+  action_reject: "Reject with `/claude-auto-tune reject {id}`"
+
+labels:
+  accept: "Accept"
+  reject: "Reject"
+  skip: "Skip"
+  continue: "Continue"
+  cancel: "Cancel"
+  file: "File"
+  settings: "Settings"
+  reason: "Reason"
+
+# Rejection reasons
+rejection_reasons:
+  unnecessary: "Unnecessary feature"
+  bad_timing: "Bad timing"
+  design_mismatch: "Design mismatch"

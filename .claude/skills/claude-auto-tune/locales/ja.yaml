@@ -1,0 +1,62 @@
+# Claude Auto-Tune - Japanese Messages
+
+messages:
+  # Checkpoint
+  checkpoint_created: "チェックポイント作成: {tag}"
+  checkpoint_rollback: "ロールバック方法: git checkout {tag}"
+
+  # Proposals
+  proposal_accepted: "提案 #{id} を承認しました"
+  proposal_rejected: "提案 #{id} を却下しました"
+  proposal_skipped: "提案 #{id} を保留しました"
+  proposal_applied: "変更を適用しました"
+
+  # Status
+  status_header: "Claude Auto-Tune ステータス"
+  status_last_run: "最終実行: {date}"
+  status_statistics: "統計"
+  status_total_runs: "総実行回数: {count}"
+  status_total_proposals: "総提案数: {count}"
+  status_accepted: "承認: {count}"
+  status_rejected: "却下: {count}"
+  status_pending: "保留: {count}"
+
+  # Risk warnings
+  risk_warning_header: "高リスクhook警告"
+  risk_warning_body: |
+    この提案は {risk_level} リスクのhookです。
+
+    影響範囲:
+    - Hook種別: {hook_event}
+    - 実行タイミング: {description}
+
+    検証結果:
+    - 構文チェック: {syntax_check}
+
+  # Errors
+  error_file_not_found: "ファイルが見つかりません: {path}"
+  error_network: "ネットワークエラー: {url}"
+  error_syntax_check_failed: "構文チェック失敗"
+  error_proposal_not_found: "提案 #{id} が見つかりません"
+
+  # Actions
+  action_run: "`/claude-auto-tune` で新たなリサーチを実行"
+  action_view_list: "`/claude-auto-tune list` で全提案履歴を確認"
+  action_accept: "`/claude-auto-tune accept {id}` で承認"
+  action_reject: "`/claude-auto-tune reject {id}` で却下"
+
+labels:
+  accept: "承認"
+  reject: "却下"
+  skip: "保留"
+  continue: "続行"
+  cancel: "中止"
+  file: "ファイル"
+  settings: "設定"
+  reason: "理由"
+
+# Rejection reasons
+rejection_reasons:
+  unnecessary: "不要な機能"
+  bad_timing: "タイミングが悪い"
+  design_mismatch: "設計が合わない"
